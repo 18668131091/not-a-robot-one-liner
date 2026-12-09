@@ -12,7 +12,7 @@ Sentence (19 words):
 
 > I once argued with my toaster for twenty minutes about whether the bread was done, and the toaster won.
 
-To run:
+Run it like this:
 
 ```sh
 python3 main.py

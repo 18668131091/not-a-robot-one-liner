@@ -1,11 +1,17 @@
-"""One human-proof sentence, written to entry.txt."""
+"""Write one human-proof sentence to entry.txt."""
 
-from pathlib import Path
+# The toaster always wins; that is the point.
+
 import os
 
-SENTENCE = "I once argued with my toaster for twenty minutes about whether the bread was done, and the toaster won."
+JOKE = "I once argued with my toaster for twenty minutes about whether the bread was done, and the toaster won."
 
-out = Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
-out.parent.mkdir(parents=True, exist_ok=True)
-out.write_text(SENTENCE + "\n", encoding="utf-8")
-print(SENTENCE)
+def main():
+    dest = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(dest, exist_ok=True)
+    with open(os.path.join(dest, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(JOKE + "\n")
+    print(JOKE)
+
+if __name__ == "__main__":
+    main()
